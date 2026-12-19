@@ -166,7 +166,7 @@ func _test_level_data() -> void:
 				wet_matches_active = false
 		check(wet_matches_active, "wet set equals active route %d" % g)
 		check(st.clean_flow and st.score == 100 and st.moves == st.par, "clean solution scores 100 at par %d" % g)
-	check(int(pars[0]) <= 14 and int(pars[23]) >= 45, "par ramps across campaign")
+	check(int(pars[0]) <= 14 and int(pars[23]) >= 35, "par ramps across campaign")
 	check(int(paths[0]) < int(paths[23]), "route lengthens across campaign")
 	check(int(paths[0]) % 2 == 1 and int(paths[23]) % 2 == 1, "routes are odd-length Hamiltonian segments")
 

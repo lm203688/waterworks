@@ -128,9 +128,14 @@ func _recompute_flow() -> void:
 	for i in range(CELLS):
 		if int(active[i]) == 1 and tile_mask(i) == rotate_mask(int(masks[i]), int(solution_rot[i])):
 			aligned_count += 1
-	# BFS from the Intake (0,0). Every water-filled pipe is reachable from it.
-	var queue: Array = [0]
-	wet[0] = 1
+	# BFS from the Intake (0,0). Water only enters when the Intake tile is turned
+	# to show its west flange, and the panel only completes when the Outfall tile
+	# shows its east flange, so both end tiles must be aligned for the water to
+	# leave the works.
+	var queue: Array = []
+	if (tile_mask(0) & W) != 0:
+		wet[0] = 1
+		queue.append(0)
 	var head := 0
 	while head < queue.size():
 		var cur := int(queue[head])
@@ -164,7 +169,7 @@ func _recompute_flow() -> void:
 	for v in wet:
 		if int(v) == 1:
 			flow_count += 1
-	flow_done = int(wet[48]) == 1
+	flow_done = int(wet[48]) == 1 and (tile_mask(48) & E) != 0
 
 
 func is_wet(flat: int) -> bool:

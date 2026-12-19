@@ -66,7 +66,9 @@ func _apply_hint_steps(steps: int) -> void:
 		var cell := int(main.state.find_hint().get("cell", -1))
 		if cell < 0:
 			break
-		main._on_hint_pressed()
+		# Advance the fixture with ordinary taps so the HUD does not show a
+		# wall of hint counters; the dedicated hint shot presses HINT once.
+		main._on_cell_pressed(cell)
 		await create_timer(0.015).timeout
 		main.board_view.particles.clear()
 		main.board_view.rings.clear()
