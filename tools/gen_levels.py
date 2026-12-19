@@ -204,7 +204,7 @@ def main():
         "grid": GRID,
         "levels": levels,
     }
-    (ROOT / "tools" / "levels.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    (ROOT / "tools" / "levels.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     lines = [
         "extends RefCounted",
         "## Generated 7x7 rotating-pipe boards for Hidden Ones: The Waterworks.",
@@ -224,7 +224,7 @@ def main():
         lines.append("\t},")
     lines.append("]")
     lines.append("")
-    (ROOT / "scripts" / "level_data.gd").write_text("\n".join(lines), encoding="utf-8")
+    (ROOT / "scripts" / "level_data.gd").write_text("\n".join(lines), encoding="utf-8", newline="\n")
     print("Generated 24 levels, par:", pars)
     print("path lengths:", [lv["path_len"] for lv in levels])
     print("solution wet:", [lv["solution_wet"] for lv in levels])
