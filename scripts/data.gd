@@ -352,6 +352,7 @@ static func level(ci: int, li: int) -> Dictionary:
 		"initial_rot": raw["initial_rot"],
 		"solution_rot": raw["solution_rot"],
 		"active": str(raw["active"]),
+		"path_len": int(raw["path_len"]),
 		"par": int(raw["par"]),
 	}
 

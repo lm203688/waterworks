@@ -93,7 +93,7 @@ func _solve_current_board_clean() -> void:
 	while not st.level_complete and safety < 140:
 		var placed := false
 		for flat in range(49):
-			if int(st.active[flat]) == 1 and int(st.rots[flat]) != int(st.solution_rot[flat]):
+			if int(st.active[flat]) == 1 and not bool(st.is_aligned(flat)):
 				main._on_cell_pressed(flat)
 				placed = true
 				safety += 1
@@ -157,11 +157,13 @@ func _capture() -> void:
 
 	# Action feedback: tap an unaligned route tile once so ring, rotation and sparks are visible.
 	for flat in range(49):
-		if int(main.state.active[flat]) == 1 and int(main.state.rots[flat]) != int(main.state.solution_rot[flat]):
+		if int(main.state.active[flat]) == 1 and not bool(main.state.is_aligned(flat)):
 			main._on_hint_pressed()
-			# Restore the tile the hint just turned, then make a manual tap instead? Keep it simple:
-			# the manual tap below targets a different misaligned tile so the board stays solvable.
-			main._on_cell_pressed(flat)
+			# The manual tap targets a different misaligned tile so the board stays solvable.
+			for flat2 in range(49):
+				if flat2 != flat and int(main.state.active[flat2]) == 1 and not bool(main.state.is_aligned(flat2)):
+					main._on_cell_pressed(flat2)
+					break
 			break
 	for r in main.board_view.rings:
 		r["age"] = 0.10

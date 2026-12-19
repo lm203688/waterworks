@@ -61,7 +61,7 @@ func _solve_current_board_clean() -> void:
 	while not st.level_complete and safety < 200:
 		var placed := false
 		for flat in range(PipeState.CELLS):
-			if int(st.active[flat]) == 1 and int(st.rots[flat]) != int(st.solution_rot[flat]):
+			if int(st.active[flat]) == 1 and not bool(st.is_aligned(flat)):
 				main._on_cell_pressed(flat)
 				placed = true
 				safety += 1
@@ -182,7 +182,7 @@ func _test_new_game_and_controls() -> void:
 	# Quarter-turn tap cycle on a route tile with clear feedback.
 	var tile := -1
 	for i in range(49):
-		if int(main.state.active[i]) == 1 and int(main.state.rots[i]) != int(main.state.solution_rot[i]):
+		if int(main.state.active[i]) == 1 and not bool(main.state.is_aligned(i)):
 			tile = i
 			break
 	check(tile >= 0, "misaligned route tile exists")

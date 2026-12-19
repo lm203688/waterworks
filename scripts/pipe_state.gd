@@ -126,7 +126,7 @@ func _recompute_flow() -> void:
 		wet.append(0)
 	aligned_count = 0
 	for i in range(CELLS):
-		if int(active[i]) == 1 and int(rots[i]) == int(solution_rot[i]):
+		if int(active[i]) == 1 and tile_mask(i) == rotate_mask(int(masks[i]), int(solution_rot[i])):
 			aligned_count += 1
 	# BFS from the Intake (0,0). Every water-filled pipe is reachable from it.
 	var queue: Array = [0]
@@ -171,8 +171,16 @@ func is_wet(flat: int) -> bool:
 	return flat >= 0 and flat < CELLS and int(wet[flat]) == 1
 
 
+func canonical_mask(flat: int) -> int:
+	if flat < 0 or flat >= CELLS:
+		return 0
+	return rotate_mask(int(masks[flat]), int(solution_rot[flat]))
+
+
 func is_aligned(flat: int) -> bool:
-	return flat >= 0 and flat < CELLS and int(active[flat]) == 1 and int(rots[flat]) == int(solution_rot[flat])
+	# A two-opening pipe is unchanged by a half-turn, so alignment compares the
+	# effective opening mask rather than the raw rotation index.
+	return flat >= 0 and flat < CELLS and int(active[flat]) == 1 and tile_mask(flat) == canonical_mask(flat)
 
 
 func tap(flat: int) -> Dictionary:
@@ -225,7 +233,7 @@ func find_hint() -> Dictionary:
 	var remaining := 0
 	var first := -1
 	for i in range(CELLS):
-		if int(active[i]) == 1 and int(rots[i]) != int(solution_rot[i]):
+		if int(active[i]) == 1 and tile_mask(i) != canonical_mask(i):
 			remaining += 1
 			if first < 0:
 				first = i
@@ -237,7 +245,7 @@ func find_hint() -> Dictionary:
 func apply_hint(flat: int) -> Dictionary:
 	if flat < 0 or flat >= CELLS or level_complete or chapter_complete or ending != "":
 		return {"result": "invalid", "cell": flat}
-	if int(active[flat]) != 1 or int(rots[flat]) == int(solution_rot[flat]):
+	if int(active[flat]) != 1 or tile_mask(flat) == canonical_mask(flat):
 		return {"result": "invalid", "cell": flat}
 	var prev_flow := flow_count
 	var prev_rot := int(rots[flat])
@@ -259,8 +267,8 @@ func apply_hint(flat: int) -> Dictionary:
 func remaining_turns() -> int:
 	var n := 0
 	for i in range(CELLS):
-		if int(active[i]) == 1:
-			n += (int(solution_rot[i]) - int(rots[i]) + 4) % 4
+		if int(active[i]) == 1 and tile_mask(i) != canonical_mask(i):
+			n += 1
 	return n
 
 
@@ -358,19 +366,26 @@ func serialize() -> Dictionary:
 
 
 func load_dict(d: Dictionary) -> void:
-	chapter_index = clampi(int(d.get("chapter_index", 0)), 0, Data.CHAPTERS.size() - 1)
-	level_index = clampi(int(d.get("level_index", 0)), 0, LEVELS_PER_CHAPTER - 1)
+	var raw_ci: Variant = d.get("chapter_index", 0)
+	var raw_li: Variant = d.get("level_index", 0)
+	chapter_index = clampi(int(raw_ci) if (raw_ci is int or raw_ci is float) else 0, 0, Data.CHAPTERS.size() - 1)
+	level_index = clampi(int(raw_li) if (raw_li is int or raw_li is float) else 0, 0, LEVELS_PER_CHAPTER - 1)
 	choices = []
-	for c in d.get("choices", []):
-		if str(c) == "develop" or str(c) == "dark":
-			choices.append(str(c))
-		if choices.size() > Data.CHAPTERS.size():
-			break
-	ending = str(d.get("ending", "")) if Data.ENDINGS.has(str(d.get("ending", ""))) else ""
+	var raw_choices: Variant = d.get("choices", [])
+	if raw_choices is Array:
+		for c in raw_choices:
+			if str(c) == "develop" or str(c) == "dark":
+				choices.append(str(c))
+			if choices.size() > Data.CHAPTERS.size():
+				break
+	var raw_ending: Variant = d.get("ending", "")
+	ending = str(raw_ending) if (raw_ending is String and Data.ENDINGS.has(raw_ending)) else ""
 	_load_level()
-	level_hints = maxi(0, int(d.get("level_hints", 0)))
+	var raw_hints: Variant = d.get("level_hints", 0)
+	level_hints = maxi(0, int(raw_hints) if (raw_hints is int or raw_hints is float) else 0)
 	hints_used = level_hints
-	var saved_history: Array = d.get("history", [])
+	var raw_history: Variant = d.get("history", [])
+	var saved_history: Array = raw_history if raw_history is Array else []
 	for raw in saved_history:
 		var flat := -1
 		var prev := 0

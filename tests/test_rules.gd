@@ -111,7 +111,7 @@ func _solve_clean(st: PipeState) -> void:
 			break
 		if int(st.active[i]) == 1:
 			var guard := 0
-			while int(st.rots[i]) != int(st.solution_rot[i]) and not st.level_complete and guard < 4:
+			while not st.is_aligned(i) and not st.level_complete and guard < 4:
 				st.tap(i)
 				guard += 1
 
@@ -139,7 +139,8 @@ func _test_level_data() -> void:
 			var canonical := PipeState.rotate_mask(m, rs)
 			if bit == "1":
 				active_count += 1
-				diff_total += (rs - r0 + 4) % 4
+				var straight := canonical == (PipeState.N | PipeState.S) or canonical == (PipeState.E | PipeState.W)
+				diff_total += ((rs - r0 + 4) % 4 % 2) if straight else (rs - r0 + 4) % 4
 				if _popcount(canonical) != 2:
 					masks_ok = false
 			else:
@@ -201,7 +202,7 @@ func _test_rotation_and_flow() -> void:
 	# Tapping all four times returns to start.
 	for _k in range(4):
 		st.tap(stub)
-	check(int(st.rots[stub]) == int(st.initial_rot[stub]) and st.moves == 4, "four taps cycle a tile")
+	check(int(st.rots[stub]) == int(st.init_rot[stub]) and st.moves == 4, "four taps cycle a tile")
 	# Invalid index rejected.
 	var before_moves: int = st.moves
 	var bad: Dictionary = st.tap(99)
@@ -257,7 +258,7 @@ func _test_rewind_and_reset() -> void:
 	check(s4.chapter_index == 2 and s4.level_index == 1, "reset keeps chapter and panel index")
 	var all_initial := true
 	for i in range(49):
-		if int(s4.rots[i]) != int(s4.initial_rot[i]):
+		if int(s4.rots[i]) != int(s4.init_rot[i]):
 			all_initial = false
 	check(all_initial and not s4.level_complete, "reset restores exact initial rotations")
 	# Reset on a solved panel reopens it without advancing.
@@ -293,7 +294,7 @@ func _test_hints_and_scoring() -> void:
 	check(str(s2.apply_hint(99).get("result", "")) == "invalid", "invalid hint rejected")
 	var wrong := -1
 	for i in range(49):
-		if int(s2.active[i]) == 0 or int(s2.rots[i]) == int(s2.solution_rot[i]):
+		if int(s2.active[i]) == 0 or bool(s2.is_aligned(i)):
 			wrong = i
 			break
 	if wrong >= 0:
@@ -387,7 +388,7 @@ func _test_save_load_and_corruption() -> void:
 	h = st.find_hint()
 	st.apply_hint(int(h["cell"]))
 	for i in range(49):
-		if int(st.active[i]) == 1 and int(st.rots[i]) != int(st.solution_rot[i]):
+		if int(st.active[i]) == 1 and not bool(st.is_aligned(i)):
 			st.tap(i)
 			break
 	var snap: Dictionary = st.serialize()

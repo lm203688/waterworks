@@ -53,7 +53,7 @@ func _draw() -> void:
 			var x := map_x + float(c) * (cell + gap)
 			var y := map_y + float(r) * (cell + gap)
 			var wet := int(state.wet[flat]) == 1
-			var aligned := int(state.active[flat]) == 1 and int(state.rots[flat]) == int(state.solution_rot[flat])
+			var aligned := bool(state.is_aligned(flat)) if state.has_method("is_aligned") else false
 			if wet:
 				draw_rect(Rect2(x - 0.8, y - 0.8, cell + 1.6, cell + 1.6), Color(accent.r, accent.g, accent.b, 0.18 + 0.10 * pulse))
 				draw_rect(Rect2(x, y, cell, cell), Color(0.62, 0.92, 0.96, 0.96))

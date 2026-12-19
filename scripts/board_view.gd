@@ -154,7 +154,7 @@ func play_result(res: Dictionary) -> void:
 	deny_time = 0.0
 	deny_cell = -1
 	rings.append({"flat": cell, "age": 0.0})
-	var wet_now := state.is_wet(cell) if state.has_method("is_wet") else false
+	var wet_now: bool = bool(state.is_wet(cell)) if state.has_method("is_wet") else false
 	if not reduce_motion:
 		if wet_now:
 			_spark(_cell_center(cell), 9, Color(0.58, 0.92, 0.98), 36.0, 0.48, 2.0)
@@ -333,7 +333,7 @@ func _draw() -> void:
 		if state.wet.size() == 49:
 			wet = int(state.wet[flat]) == 1
 		var active := int(state.active[flat]) == 1
-		var aligned := active and int(state.rots[flat]) == int(state.solution_rot[flat])
+		var aligned := active and bool(state.is_aligned(flat))
 		# Cell recess.
 		var bg := Color(0.036, 0.065, 0.078, 0.98)
 		if wet:

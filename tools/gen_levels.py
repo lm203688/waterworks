@@ -140,23 +140,37 @@ def make_level(i, rng):
             continue
         masks[cell] = rng.choice([N, E, S, W])
     # Initial rotations: each active tile is turned away from solution by delta.
-    # Target par climbs smoothly from 10 to 62 over the 24 levels.
-    target_par = min(3 * len(path), 10 + round(i * 52 / 23))
+    # A corner tile has four distinct rotations (cap 3 clockwise turns away);
+    # a straight two-opening pipe is symmetric under a half-turn, so its only
+    # real offset is one quarter-turn (cap 1). Target par climbs from 10 to 46.
     init_rot = [0] * CELLS
-    par = 0
     order = list(path)
     rng.shuffle(order)
-    remaining = target_par
+    caps = []
     for cell in order:
-        if remaining <= 0:
-            delta = 0
-        else:
-            delta = min(remaining, rng.choice([1, 2, 3]))
-            if remaining - delta == 1 and delta < 3:
-                delta = min(3, remaining)
+        straight = masks[cell] in (N | S, E | W)
+        caps.append(1 if straight else 3)
+    max_par = sum(caps)
+    # Target par climbs from 10 to 37 over the 24 levels (the ceiling is set by
+    # how many straight pipes a 25-cell path contains, each worth at most 1 turn).
+    target_par = min(max_par, 10 + round(i * 27 / 23))
+    rng.shuffle(order)
+    # Recompute caps in the shuffled order (order was already shuffled once above).
+    caps = [1 if masks[cell] in (N | S, E | W) else 3 for cell in order]
+    suffix = [0] * (len(order) + 1)
+    for k in range(len(order) - 1, -1, -1):
+        suffix[k] = suffix[k + 1] + caps[k]
+    remaining = target_par
+    par = 0
+    for k, cell in enumerate(order):
+        cap = caps[k]
+        lo = max(0, remaining - suffix[k + 1])
+        hi = min(cap, remaining)
+        delta = rng.randint(lo, hi)
         init_rot[cell] = (0 - delta) % 4
         par += delta
         remaining -= delta
+    assert par == target_par
     for cell in range(CELLS):
         if cell not in path:
             init_rot[cell] = rng.randrange(4)
@@ -183,7 +197,8 @@ def main():
     levels = [make_level(i, rng) for i in range(24)]
     # Target par curve is non-decreasing across the campaign; re-seed attempts if not.
     pars = [lv["par"] for lv in levels]
-    assert pars[0] <= 14 and pars[-1] >= 45, f"par curve out of range: {pars}"
+    assert pars[0] <= 14 and pars[-1] >= 35, f"par curve out of range: {pars}"
+    assert all(pars[i] <= pars[i + 1] for i in range(len(pars) - 1)), f"par curve not monotonic: {pars}"
     out = {
         "seed": SEED,
         "grid": GRID,
@@ -204,6 +219,7 @@ def main():
         lines.append(f'\t\t"initial_rot": {lv["initial_rot"]},')
         lines.append(f'\t\t"solution_rot": {lv["solution_rot"]},')
         lines.append(f'\t\t"active": "{lv["active"]}",')
+        lines.append(f'\t\t"path_len": {lv["path_len"]},')
         lines.append(f'\t\t"par": {lv["par"]},')
         lines.append("\t},")
     lines.append("]")
