@@ -1,0 +1,8 @@
+*.import
+.godot/
+shots/
+shots-tall/
+shots-ipad/
+store/
+*.tmp
+__pycache__/

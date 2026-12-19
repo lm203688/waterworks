@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Hidden Ones: The Waterworks — a story-rich 7×7 rotating-pipe mystery at Northmoor Waterworks. Turn 24 brass valve panels, follow four witnesses and decide what the valves let through. One-time purchase, fully offline.">
+<title>Hidden Ones: The Waterworks</title>
+<style>
+  html,body{margin:0;background:#07161c;color:#f3ecd8;font:14px/1.68 ui-serif,Georgia,"Times New Roman",serif}
+  .wrap{max-width:700px;margin:0 auto;padding:56px 24px}
+  .cap{font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;color:#5fd0e0;text-transform:uppercase}
+  h1{font-size:37px;margin:8px 0 16px;color:#e0b36a;letter-spacing:.01em}
+  p{color:#dfe8e4}
+  h2{font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:#e0b36a;margin:34px 0 8px}
+  a{color:#5fd0e0;text-decoration:none}
+  ul{padding-left:18px;color:#dfe8e4}
+  li{margin:7px 0}
+  hr{border:0;border-top:1px solid rgba(224,179,106,.24);margin:28px 0}
+  .hero{display:flex;gap:22px;align-items:center;flex-wrap:wrap;border:1px solid rgba(95,208,224,.26);border-radius:8px;padding:20px 22px;margin:26px 0;background:radial-gradient(circle at 18% 10%,rgba(95,208,224,.16),transparent 55%),#0a1d25}
+  .panel{display:grid;grid-template-columns:repeat(7,15px);grid-auto-rows:15px;gap:3px;padding:11px;border:2px solid #c99458;border-radius:7px;background:#0d222b;box-shadow:0 0 26px rgba(95,208,224,.22)}
+  .panel i{border-radius:2px;background:#132b34;box-shadow:inset 0 0 0 1px rgba(224,179,106,.15);position:relative}
+  .panel i.wet{background:#5fd0e0;box-shadow:0 0 9px rgba(120,225,240,.65)}
+  .panel i.brass{background:#b98a4a;box-shadow:0 0 6px rgba(224,179,106,.38)}
+  .panel i.wet::after{content:"";position:absolute;inset:5px;border-radius:50%;background:#eaffff}
+  .hero .txt{flex:1;min-width:220px}
+  .hero .txt b{color:#fff3d2}
+  .foot{font:11px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;color:#8a9c9e}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="cap">Hidden Ones · 24</div>
+  <h1>Hidden Ones: The Waterworks</h1>
+  <p><i>The river keeps what the valves let through.</i> Hollow Carr, 12 December 1926, 2:05 in the morning. Eleven years ago forty-three people died of typhoid after a flood night at Northmoor Waterworks, and the inquiry blamed a night engineer who had been dead three days: Arthur Quill. His daughter Nora, now a hydraulic engineer in Manchester, receives a brass valve tag in the post with four words in her father’s hand: <b>OPEN THE THIRD GATE.</b></p>
+  <p>Twenty-four brass valve panels are hidden in the works, and each one is a seven-by-seven grid of rotating pipes. Tap any tile to turn it 90 degrees clockwise; water enters at the Intake in the top-left corner, follows every open, matching end, and must reach the Outfall in the bottom-right. Every panel has one exact route — and every connected route is a piece of what the Water Board did on the night of the flood.</p>
+
+  <div class="hero">
+    <div class="panel" aria-hidden="true">
+      <i class="wet"></i><i class="wet"></i><i class="brass"></i><i></i><i class="brass"></i><i></i><i></i>
+      <i></i><i class="wet"></i><i class="brass"></i><i></i><i class="brass"></i><i></i><i></i>
+      <i></i><i class="wet"></i><i class="wet"></i><i class="wet"></i><i class="wet"></i><i class="brass"></i><i></i>
+      <i></i><i></i><i></i><i></i><i class="wet"></i><i class="brass"></i><i></i>
+      <i></i><i class="wet"></i><i class="wet"></i><i class="wet"></i><i class="wet"></i><i class="wet"></i><i class="brass"></i>
+      <i></i><i class="wet"></i><i></i><i></i><i></i><i class="wet"></i><i class="brass"></i>
+      <i></i><i class="wet"></i><i class="wet"></i><i class="wet"></i><i class="wet"></i><i class="wet"></i><i class="wet"></i>
+    </div>
+    <div class="txt">
+      <div class="cap">Panel 01 · The Intake Gate</div>
+      <p style="margin:6px 0 0"><b>49 tiles. 24 panels. 4 witnesses. 2 endings.</b> No timer, no move limit, no fail state, nothing to buy inside the game.</p>
+    </div>
+  </div>
+
+  <h2>What you do</h2>
+  <ul>
+    <li>Each panel is a 7×7 grid of forty-nine brass valve tiles. Route tiles carry a pipe with two openings; the capped stubs around them have only one and never carry water onward. Tap any tile to turn it <b>a quarter-turn clockwise</b>.</li>
+    <li>Water begins at the <b>INTAKE</b> in the top-left corner. A pipe glows <b>bright cyan</b> when water reaches it — and only when two facing openings line up, with no capped end in between. The live flow map and pressure gauge below the board show how far the river has come.</li>
+    <li>Work downstream from the intake: every wet tile tells you which way the line has arrived, and every dark tile beside it shows where a cap is blocking the route. Reach the <b>OUTFALL</b> in the bottom-right corner and the panel is <b>restored</b>, releasing its record plate.</li>
+    <li>No timer, no move limit and no way to lose. <b>HINT</b> is free and unlimited and turns one misaligned route tile a quarter-turn toward its true position. <b>UNDO</b> winds back one turn for free. <b>RESTART THIS PANEL</b> resets only the panel you are on.</li>
+    <li>Finish at or under the listed turn count without using a hint for a <b>CLEAN FLOW</b> and a score of 100. Each hint lowers that panel’s score by 8, never below 50.</li>
+    <li>Every fourth panel completes a chapter and asks what Nora will do with the evidence: <b>OPEN</b> the waterworks to the town tonight, or <b>KEEP</b> the gate sealed for a slower inquiry. Four or more OPEN choices lead to the clean ending; fewer lead to the sealed ending.</li>
+  </ul>
+
+  <h2>What is in this edition</h2>
+  <ul>
+    <li><b>Four lives behind the brass, unlocked as you meet them:</b> Nora Quill, hydraulic engineer and Arthur Quill’s daughter; Silas Mote, night stoker who saw the Black Fen valve turned in 1921; Dr. Beatrice Rye, medical officer and keeper of the true death list; and Hensley Talbot, Chairman of the Water Board and owner of Talbot’s Tannery.</li>
+    <li><b>Chapter I: The Intake Gate</b> — 2:05 a.m., rain on the ridge, a single gas lamp, and the first four panels.</li>
+    <li><b>Chapter II: The Filter Beds</b> — 2:28 a.m., the glass-roofed hall, a bed of sand still black and wet, and the Tannery Pipe that was never on the town plans.</li>
+    <li><b>Chapter III: The Lime Loft</b> — 2:52 a.m., the bolted dosing hopper, forty tons of lime returned unused, and a carbon leaf that survived the torn page.</li>
+    <li><b>Chapter IV: The Pump Hall</b> — 3:08 a.m., the face-down maker’s plate, the good coat, the coal ticket paid from the Board’s own purse, and the twelfth ledger entry in a copied hand.</li>
+    <li><b>Chapter V: The Flood Arch</b> — 3:28 a.m., three locks, a chain tried in the dark, forty-three lantern brackets, and a blue book of names never spoken aloud.</li>
+    <li><b>Chapter VI: The Third Gate</b> — 3:42 a.m., clean moor water waiting behind one stubborn wheel, the inspector in the yard, and one last choice before Hensley Talbot arrives with the morning paper.</li>
+    <li>Comfort settings: Reduce Motion, High Contrast, Large Text and Sound. English only. Progress saves automatically and stays on your device.</li>
+  </ul>
+
+  <h2>What it costs to buy</h2>
+  <p>One purchase for the edition you download. No accounts, no ads, no in-app purchases, no subscriptions, no network. Works offline. iPhone and iPad, iOS 16 or later. Price: $3.99.</p>
+  <hr>
+  <div class="foot">OFFLINE · NO ACCOUNT · NO ADS · NO PURCHASES</div>
+  <p class="foot"><a href="privacy.html">Privacy</a> · <a href="support.html">Support</a></p>
+</div>
+</body>
+</html>
